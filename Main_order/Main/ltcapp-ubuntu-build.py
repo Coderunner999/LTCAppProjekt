@@ -479,7 +479,7 @@ class einführung_warum_ltc(Screen):
         wahl1_button = Button(
             text="Ein Projekt umsetzen",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.35, 'center_y': 0.6}
         )
         wahl1_button.bind(on_press=lambda instance: self.motivation_speichern("Ein Projekt umsetzen"))
@@ -487,7 +487,7 @@ class einführung_warum_ltc(Screen):
         wahl2_button = Button(
             text="Karriere voranbringen",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.65, 'center_y': 0.6}
         )
         wahl2_button.bind(on_press=lambda instance: self.motivation_speichern("Karriere voranbringen"))
@@ -495,7 +495,7 @@ class einführung_warum_ltc(Screen):
         wahl3_button = Button(
             text="Fähigkeiten verbessern",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.35, 'center_y': 0.3}
         )
         wahl3_button.bind(on_press=lambda instance: self.motivation_speichern("Faehigkeiten verbessern"))
@@ -503,7 +503,7 @@ class einführung_warum_ltc(Screen):
         wahl4_button = Button(
             text="Aus Spaß",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.65, 'center_y': 0.3}
         )
         wahl4_button.bind(on_press=lambda instance: self.motivation_speichern("Aus Spass"))

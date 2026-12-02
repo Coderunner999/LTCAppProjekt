@@ -597,30 +597,38 @@ class einführung_wie_viel_zeit_ltc(Screen):
             pos_hint={'center_x': 0.5, 'center_y': 0.8},
             on_press=self.weiter
         )
+        
+
+        mascot = Image(
+            source="LTC_Maskottchen.png",
+            size_hint=(0.3, 0.3),
+            pos_hint={'center_x': 0.5, 'center_y': 0.6}
+        )
 
         option1 = Button(
             text="Locker",
-            size_hint=(0.3, 0.1),
-            pos_hint={'center_x': 0.5, 'center_y': 0.65},
+            size_hint=(0.25, 0.2),
+            pos_hint={'center_x': 0.2, 'center_y': 0.3},
             on_press=self.weiter
         )
 
         option2 = Button(
             text="Normal",
-            size_hint=(0.3, 0.1),
-            pos_hint={'center_x': 0.5, 'center_y': 0.5},
+            size_hint=(0.25, 0.2),
+            pos_hint={'center_x': 0.5, 'center_y': 0.3},
             on_press=self.weiter
         )
 
         option3 = Button(
             text="Intensiv",
-            size_hint=(0.3, 0.1),
-            pos_hint={'center_x': 0.5, 'center_y': 0.35},
+            size_hint=(0.25, 0.2),
+            pos_hint={'center_x': 0.8, 'center_y': 0.3},
             on_press=self.weiter
         )
 
        
         layout.add_widget(title)
+        layout.add_widget(mascot)
         layout.add_widget(option1)
         layout.add_widget(option2)
         layout.add_widget(option3)

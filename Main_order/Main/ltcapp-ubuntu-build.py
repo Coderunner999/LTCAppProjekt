@@ -510,7 +510,7 @@ class einführung_warum_ltc(Screen):
         wahl1_button = Button(
             text="Ein Projekt umsetzen",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.35, 'center_y': 0.6}
         )
         wahl1_button.bind(on_press=lambda instance: self.motivation_speichern("Ein Projekt umsetzen"))
@@ -518,7 +518,7 @@ class einführung_warum_ltc(Screen):
         wahl2_button = Button(
             text="Karriere voranbringen",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.65, 'center_y': 0.6}
         )
         wahl2_button.bind(on_press=lambda instance: self.motivation_speichern("Karriere voranbringen"))
@@ -526,7 +526,7 @@ class einführung_warum_ltc(Screen):
         wahl3_button = Button(
             text="Fähigkeiten verbessern",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.35, 'center_y': 0.3}
         )
         wahl3_button.bind(on_press=lambda instance: self.motivation_speichern("Faehigkeiten verbessern"))
@@ -534,7 +534,7 @@ class einführung_warum_ltc(Screen):
         wahl4_button = Button(
             text="Aus Spaß",
             font_size=30,
-            size_hint=(0.4, 0.2),
+            size_hint=(0.25, 0.2),
             pos_hint={'center_x': 0.65, 'center_y': 0.3}
         )
         wahl4_button.bind(on_press=lambda instance: self.motivation_speichern("Aus Spass"))
@@ -628,30 +628,38 @@ class einführung_wie_viel_zeit_ltc(Screen):
             pos_hint={'center_x': 0.5, 'center_y': 0.8},
             on_press=self.weiter
         )
+        
+
+        mascot = Image(
+            source="LTC_Maskottchen.png",
+            size_hint=(0.3, 0.3),
+            pos_hint={'center_x': 0.5, 'center_y': 0.6}
+        )
 
         option1 = Button(
             text="Locker",
-            size_hint=(0.3, 0.1),
-            pos_hint={'center_x': 0.5, 'center_y': 0.65},
+            size_hint=(0.25, 0.2),
+            pos_hint={'center_x': 0.2, 'center_y': 0.3},
             on_press=self.weiter
         )
 
         option2 = Button(
             text="Normal",
-            size_hint=(0.3, 0.1),
-            pos_hint={'center_x': 0.5, 'center_y': 0.5},
+            size_hint=(0.25, 0.2),
+            pos_hint={'center_x': 0.5, 'center_y': 0.3},
             on_press=self.weiter
         )
 
         option3 = Button(
             text="Intensiv",
-            size_hint=(0.3, 0.1),
-            pos_hint={'center_x': 0.5, 'center_y': 0.35},
+            size_hint=(0.25, 0.2),
+            pos_hint={'center_x': 0.8, 'center_y': 0.3},
             on_press=self.weiter
         )
 
        
         layout.add_widget(title)
+        layout.add_widget(mascot)
         layout.add_widget(option1)
         layout.add_widget(option2)
         layout.add_widget(option3)

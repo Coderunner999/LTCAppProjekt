@@ -24,6 +24,7 @@ from kivy.graphics.texture import Texture
 from kivy.graphics import Line
 import webbrowser
 from kivy.core.audio import SoundLoader
+import random
 
 
 
@@ -209,7 +210,7 @@ class PythonLektion1_Screen3(Screen):
             
             # Korrigiert: 10 XP dazurechnen, wenn direkt beim 1. Mal richtig geklickt wurde
             if not self.fehler_gemacht:
-                abschluss = self.manager.get_screen('python_l1_s6')
+                abschluss = self.manager.get_screen('python_l1_s7')
                 abschluss.lektions_xp += 10
                 
             return  # Auf den zweiten Klick warten
@@ -219,6 +220,188 @@ class PythonLektion1_Screen3(Screen):
         self.manager.current = 'python_l1_s4'
 
 class PythonLektion1_Screen4(Screen):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.layout = FloatLayout()
+        self.add_widget(self.layout)
+                
+        # 2. DIE DATEN
+        self.richtige_loesung = ["support_name", "=", "'Support34'"]
+        self.wort_liste = random.sample(self.richtige_loesung, len(self.richtige_loesung))
+                
+        self.kacheln = []         
+        self.gewaehlte_worte = []  
+                
+        # 3. MAẞE & GRÖẞEN
+        self.hoehe = 50
+        self.abstand = 15
+        self.padding_x = 40 
+                
+        # 4. OBERFLÄCHE (UI)
+        self.titel = Label(
+            text="Bilde die Struktur!", font_size='26sp', bold=True,
+            size_hint=(None, None), size=(400, 40),
+            pos_hint={'x': 0.08, 'top': 0.93}, halign='left'
+        )
+        self.layout.add_widget(self.titel)
+        
+        self.sprechblase = SpeechBubble() #type: ignore
+                
+        label1 = Label(text="Erstelle eine support_name variable.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
+
+                
+        label2 = Label(text="Erinnere dich, wie du das tust.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label2.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
+
+        # NEU: Nur das Image-Widget hier dranhängen (Breite/Höhe passend zu deinen alten Canvas-Maßen)
+        self.charakter_bild = Image(
+            source='LTC_Maskottchen.png',
+            size_hint=(0.2, 0.2),
+            size=(70, 145)
+        )
+        self.layout.add_widget(self.charakter_bild)
+
+        self.weiter_button = Button(
+            text="Weiter",
+            size_hint=(0.5, 0.1),
+            pos_hint={'center_x': 0.5, 'center_y': 0.1},
+            on_press=self.weiter_func,
+            background_color=(0.25, 0.55, 0.95, 1)
+        )
+        
+        self.sprechblase.add_widget(label1)
+        self.sprechblase.add_widget(label2)
+        self.layout.add_widget(self.sprechblase)
+        
+        self.ergebnis_anzeige = Label(
+            text="Richtig!", font_size='32sp', bold=True, color=(0.36, 0.72, 0.16, 1),
+            size_hint=(None, None), size=(200, 50),
+            pos_hint={'center_x': 0.5, 'y': 0.08}
+        )
+        
+        # 5. BUTTONS ERSTELLEN
+        for index, text in enumerate(self.wort_liste):
+            kachel = Button(
+                text=text, font_size='16sp', bold=True,
+                size_hint=(None, None), height=self.hoehe,
+                background_normal='', background_color=(0.15, 0.24, 0.28, 1)
+            )
+            kachel.start_index = index
+            kachel.ist_oben = False
+            kachel.bind(on_release=self.kachel_geklickt)
+            kachel.bind(texture_size=self._berechne_kachel_breite)
+            
+            self.kacheln.append(kachel)
+            self.layout.add_widget(kachel)
+        
+        self.layout.bind(size=self.grafik_und_positionen_erneuern)
+        
+    def _berechne_kachel_breite(self, instance, size):
+        # Das [0] stellt sicher, dass wir nur die Breite (Zahl) und nicht das ganze Tupel addieren!
+        instance.width = size[0] + self.padding_x
+        self.grafik_und_positionen_erneuern(self.layout, self.layout.size)
+
+        
+    def grafik_und_positionen_erneuern(self, instance, size):
+        layout = instance
+        layout.canvas.before.clear()
+        
+        y_charakter = layout.height * 0.62
+        y_linie = layout.height * 0.50
+        y_bank = layout.height * 0.28
+        
+        gesamt_breite_bank = sum(k.width for k in self.kacheln) + (len(self.kacheln) - 1) * self.abstand
+        start_x_bank = (layout.width / 2) - (gesamt_breite_bank / 2)
+        
+        with layout.canvas.before:
+            # HIER WURDEN DIE RECTANGLES ENTFERNT - KEINE ANDEREN ÄNDERUNGEN
+            
+            # C. Trennlinie
+            Line(points=[layout.width * 0.08, y_linie, layout.width * 0.92, y_linie], width=2)
+        
+            # D. Die leeren Slots
+            Color(0.12, 0.18, 0.20, 1) 
+            laufendes_x = start_x_bank
+            sortierte_kacheln = sorted(self.kacheln, key=lambda k: k.start_index)
+            for kachel in sortierte_kacheln:
+                Line(rounded_rectangle=(laufendes_x, y_bank, kachel.width, self.hoehe, 8), width=2)
+                laufendes_x += kachel.width + self.abstand
+        
+        # NEU: Das PNG an exakt die alten Koordinaten heften
+        self.charakter_bild.pos = (layout.width * 0.05, y_charakter)
+        self.sprechblase.pos = (layout.width * 0.26, y_charakter + 15)
+        
+        laufendes_x = start_x_bank
+        for kachel in sortierte_kacheln:
+            if not kachel.ist_oben:
+                kachel.pos = (laufendes_x, y_bank)
+            laufendes_x += kachel.width + self.abstand
+                    
+        start_x_antwort = layout.width * 0.08
+        aktuelles_x = start_x_antwort
+        for kachel in self.gewaehlte_worte:
+            kachel.pos = (aktuelles_x, y_linie + 15)
+            aktuelles_x += kachel.width + self.abstand
+        
+    def kachel_geklickt(self, kachel):
+        if not kachel.ist_oben:
+            kachel.ist_oben = True
+            self.gewaehlte_worte.append(kachel)
+        else:
+            kachel.ist_oben = False
+            self.gewaehlte_worte.remove(kachel)
+        
+        y_linie = self.layout.height * 0.50
+        y_bank = self.layout.height * 0.28
+        
+        gesamt_breite_bank = sum(k.width for k in self.kacheln) + (len(self.kacheln) - 1) * self.abstand
+        start_x_bank = (self.layout.width / 2) - (gesamt_breite_bank / 2)
+        start_x_antwort = self.layout.width * 0.08
+        
+        # 1. Animation nach oben
+        aktuelles_x = start_x_antwort
+        for k in self.gewaehlte_worte:
+            Animation(x=aktuelles_x, y=y_linie + 15, duration=0.15, t='out_quad').start(k)
+            aktuelles_x += k.width + self.abstand
+        
+        # 2. Animation nach unten
+        if not kachel.ist_oben:
+            sortierte_kacheln = sorted(self.kacheln, key=lambda k: k.start_index)
+            ziel_x = start_x_bank
+            for k in sortierte_kacheln:
+                if k == kachel:
+                    break
+                ziel_x += k.width + self.abstand
+            Animation(x=ziel_x, y=y_bank, duration=0.15, t='out_quad').start(kachel)
+
+        try:
+            self.pruefe_loesung()
+        except:
+            pass
+        
+    # --- DEINE ORIGINAL-LOGIK: ABSOLUT UNBERÜHRT ---
+    def pruefe_loesung(self):
+        aktueller_satz = [kachel.text for kachel in self.gewaehlte_worte]
+        if aktueller_satz == self.richtige_loesung:
+            if self.weiter_button.parent is None:
+                self.layout.add_widget(self.weiter_button)
+                
+                try:
+                    self.true_answer = SoundLoader.load('true_answer.mp3')
+                    self.true_answer.play()
+                except:
+                    pass
+        else:
+            if self.weiter_button.parent is not None:
+                self.layout.remove_widget(self.weiter_button)
+
+    def weiter_func(self, instance):
+        abschluss = self.manager.get_screen('python_l1_s7')
+        abschluss.lektions_xp += 10
+        self.manager.current = 'python_l1_s5'
+
+class PythonLektion1_Screen5(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         layout = FloatLayout()
@@ -275,14 +458,14 @@ class PythonLektion1_Screen4(Screen):
                 
                 # Korrigiert: 10 XP dazurechnen, wenn direkt beim 1. Mal richtig geklickt wurde
                 if not self.fehler_gemacht:
-                    abschluss = self.manager.get_screen('python_l1_s6')
+                    abschluss = self.manager.get_screen('python_l1_s7')
                     abschluss.lektions_xp += 10
                     
                 return  # Auf den zweiten Klick warten
     
             # 2. Klick: Farbe zurücksetzen und zum nächsten Screen springen
             instance.background_color = (1, 1, 1, 1)
-            self.manager.current = 'python_l1_s5'
+            self.manager.current = 'python_l1_s6'
 
     def antwort_falsch_option2(self, instance):
         self.option2.background_color = (0.9, 0.3, 0.3, 1)
@@ -294,7 +477,7 @@ class PythonLektion1_Screen4(Screen):
         self.option3.background_color = (0.9, 0.3, 0.3, 1)
         self.fehler_gemacht = True
 
-class PythonLektion1_Screen5(Screen):
+class PythonLektion1_Screen6(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         layout = FloatLayout()
@@ -368,14 +551,14 @@ class PythonLektion1_Screen5(Screen):
                
                # Korrigiert: 10 XP dazurechnen, wenn direkt beim 1. Mal richtig geklickt wurde
                if not self.fehler_gemacht:
-                   abschluss = self.manager.get_screen('python_l1_s6')
+                   abschluss = self.manager.get_screen('python_l1_s7')
                    abschluss.lektions_xp += 10
                    
                return  # Auf den zweiten Klick warten
    
            # 2. Klick: Farbe zurücksetzen und zum nächsten Screen springen
            instance.background_color = (1, 1, 1, 1)
-           self.manager.current = 'python_l1_s6'
+           self.manager.current = 'python_l1_s7'
 
     def antwort_falsch_option1(self, instance):
         self.option1.background_color = (0.9, 0.3, 0.3, 1)
@@ -388,7 +571,7 @@ class PythonLektion1_Screen5(Screen):
         self.sound_false.play()
         self.fehler_gemacht = True
 
-class PythonLektion1_Screen6(Screen):
+class PythonLektion1_Screen7(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         layout = FloatLayout()
@@ -489,6 +672,7 @@ class PythonLektion1_Screen6(Screen):
 
         self.lektions_xp = 0
         self.manager.current = 'python_dashboard'
+
 
 
 

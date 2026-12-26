@@ -26,10 +26,6 @@ import webbrowser
 from kivy.core.audio import SoundLoader
 import random
 
-
-
-
-
 # =============================================================================================================================
 # PYTHON LEKTION 1: DIE LERN-SCREENS
 # =============================================================================================================================
@@ -233,19 +229,25 @@ class PythonLektion1_Screen4(Screen):
         self.gewaehlte_worte = []  
                 
         # 3. MAẞE & GRÖẞEN
-        self.hoehe = 50
+        self.hoehe = 100
         self.abstand = 15
         self.padding_x = 40 
-                
-        # 4. OBERFLÄCHE (UI)
+
+
+        # ObERFLÄCHE:
         self.titel = Label(
-            text="Bilde die Struktur!", font_size='26sp', bold=True,
-            size_hint=(None, None), size=(400, 40),
-            pos_hint={'x': 0.08, 'top': 0.93}, halign='left'
+            text="Bilde die Struktur!",
+            font_size='24sp',
+            font_name='Roboto-Bold',
+            pos_hint={'center_x': 0.5, 'center_y': 0.9}
         )
+
         self.layout.add_widget(self.titel)
         
-        self.sprechblase = SpeechBubble() #type: ignore
+        self.sprechblase = SpeechBubble( # type: ignore
+            size_hint=(1.0, 0.5),              # 80 % der Bildschirmbreite, 20 % der Höhe (beliebig anpassbar)
+            pos_hint={'center_x': 0.5, 'center_y': 0.7}
+        ) #type: ignore
                 
         label1 = Label(text="Erstelle eine support_name variable.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
@@ -325,12 +327,12 @@ class PythonLektion1_Screen4(Screen):
             laufendes_x = start_x_bank
             sortierte_kacheln = sorted(self.kacheln, key=lambda k: k.start_index)
             for kachel in sortierte_kacheln:
-                Line(rounded_rectangle=(laufendes_x, y_bank, kachel.width, self.hoehe, 8), width=2)
+                Line(rounded_rectangle=(laufendes_x, y_bank, kachel.width, self.hoehe, 0), width=2)
                 laufendes_x += kachel.width + self.abstand
         
         # NEU: Das PNG an exakt die alten Koordinaten heften
         self.charakter_bild.pos = (layout.width * 0.05, y_charakter)
-        self.sprechblase.pos = (layout.width * 0.26, y_charakter + 15)
+        #self.sprechblase.pos = (layout.width * 0.26, y_charakter + 15)
         
         laufendes_x = start_x_bank
         for kachel in sortierte_kacheln:
@@ -672,12 +674,6 @@ class PythonLektion1_Screen7(Screen):
 
         self.lektions_xp = 0
         self.manager.current = 'python_dashboard'
-
-
-
-
-
-
 
 # =============================================================================================================================
 # PYTHON LEKTION 2: DIE LERN SCREENS

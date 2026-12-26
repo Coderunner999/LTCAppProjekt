@@ -402,10 +402,10 @@ class CodeInput(CodeInput):
 class SpeechBubble(BoxLayout):
     def __init__(self, **kwargs):
         kwargs['size_hint'] = (None, None)
-        kwargs['width'] = 500
+        kwargs['width'] = 750
         kwargs['orientation'] = 'vertical'
         kwargs['spacing'] = 5
-        kwargs['padding'] = [15, 15, 15, 15]
+        kwargs['padding'] = [40, 40, 40, 40]
         super().__init__(**kwargs)
 
         with self.canvas.before:
@@ -999,19 +999,25 @@ class PythonLektion1_Screen4(Screen):
         self.gewaehlte_worte = []  
                 
         # 3. MAẞE & GRÖẞEN
-        self.hoehe = 50
+        self.hoehe = 100
         self.abstand = 15
         self.padding_x = 40 
-                
-        # 4. OBERFLÄCHE (UI)
+
+
+        # ObERFLÄCHE:
         self.titel = Label(
-            text="Bilde die Struktur!", font_size='26sp', bold=True,
-            size_hint=(None, None), size=(400, 40),
-            pos_hint={'x': 0.08, 'top': 0.93}, halign='left'
+            text="Bilde die Struktur!",
+            font_size='24sp',
+            font_name='Roboto-Bold',
+            pos_hint={'center_x': 0.5, 'center_y': 0.9}
         )
+
         self.layout.add_widget(self.titel)
         
-        self.sprechblase = SpeechBubble() #type: ignore
+        self.sprechblase = SpeechBubble(
+            size_hint=(1.0, 0.5),              # 80 % der Bildschirmbreite, 20 % der Höhe (beliebig anpassbar)
+            pos_hint={'center_x': 0.5, 'center_y': 0.7}
+        ) #type: ignore
                 
         label1 = Label(text="Erstelle eine support_name variable.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
@@ -1091,12 +1097,12 @@ class PythonLektion1_Screen4(Screen):
             laufendes_x = start_x_bank
             sortierte_kacheln = sorted(self.kacheln, key=lambda k: k.start_index)
             for kachel in sortierte_kacheln:
-                Line(rounded_rectangle=(laufendes_x, y_bank, kachel.width, self.hoehe, 8), width=2)
+                Line(rounded_rectangle=(laufendes_x, y_bank, kachel.width, self.hoehe, 0), width=2)
                 laufendes_x += kachel.width + self.abstand
         
         # NEU: Das PNG an exakt die alten Koordinaten heften
         self.charakter_bild.pos = (layout.width * 0.05, y_charakter)
-        self.sprechblase.pos = (layout.width * 0.26, y_charakter + 15)
+        #self.sprechblase.pos = (layout.width * 0.26, y_charakter + 15)
         
         laufendes_x = start_x_bank
         for kachel in sortierte_kacheln:
@@ -14309,7 +14315,7 @@ class PythonDashboard(Screen):
                 text="Zurück",
                 size_hint=(0.3, 0.1),
                 pos_hint={'center_x': 0.5, 'center_y': 0.45},
-                on_press=self.back
+                on_press=self.back_3
             )
                                    
             self.widget3 = Label(
@@ -14346,7 +14352,7 @@ class PythonDashboard(Screen):
             # Keine Schlüssel mehr -> Pop-up anzeigen und die Lektion NICHT starten
             self.widget1 = WidgetButton(
                 text="",
-                size_hint=(0.6, 0.3),
+                size_hint=(0.6, 0.55),
                 background_color=(0.39, 0.21, 0.21, 1), # Rötlich für Fehler
                 pos_hint={'center_x': 0.5, 'center_y': 0.5}
             )
@@ -14355,11 +14361,18 @@ class PythonDashboard(Screen):
                 text="Schließen",
                 size_hint=(0.3, 0.1),
                 pos_hint={'center_x': 0.5, 'center_y': 0.45},
-                on_press=self.back
+                on_press=self.back_4
             )
                                    
             self.widget3 = Label(
-                text="Keine Schlüssel mehr! Morgen gibt es neue.",
+                text="Keine Schlüssel mehr!",
+                font_name="Roboto-Bold",
+                font_size='20sp',
+                pos_hint={'center_x': 0.5, 'center_y': 0.7}
+            )
+
+            self.widget4 = Label(
+                text="Morgen kommen neue.",
                 font_name="Roboto-Bold",
                 font_size='20sp',
                 pos_hint={'center_x': 0.5, 'center_y': 0.6}
@@ -14368,6 +14381,7 @@ class PythonDashboard(Screen):
             self.layout.add_widget(self.widget1)
             self.layout.add_widget(self.widget2)
             self.layout.add_widget(self.widget3)
+            self.layout.add_widget(self.widget4)
             return # Bricht die Funktion hier ab! Der try-Block unten wird nicht erreicht.
             
         else:
@@ -14459,10 +14473,16 @@ class PythonDashboard(Screen):
     def zu_ai_wechseln(self, instance):
         self.manager.current = 'ai_tutor_python'
 
-    def back(self, instance):
-        self.layout.remove_widget(self.widget1)
-        self.layout.remove_widget(self.widget2)
-        self.layout.remove_widget(self.widget3)
+    def back_3(self, instance):
+            self.layout.remove_widget(self.widget1)
+            self.layout.remove_widget(self.widget2)
+            self.layout.remove_widget(self.widget3)
+    
+    def back_4(self, instance):
+            self.layout.remove_widget(self.widget1)
+            self.layout.remove_widget(self.widget2)
+            self.layout.remove_widget(self.widget3)
+            self.layout.remove_widget(self.widget4)
 
 class PythonDashboard2(Screen):
     def __init__(self, **kwargs):
@@ -14722,7 +14742,7 @@ class PythonDashboard2(Screen):
                 text="Zurück",
                 size_hint=(0.3, 0.1),
                 pos_hint={'center_x': 0.5, 'center_y': 0.45},
-                on_press=self.back
+                on_press=self.back_3
             )
                                     
             self.widget3 = Label(
@@ -14753,13 +14773,39 @@ class PythonDashboard2(Screen):
             except: pass
         
         if schluessel <= 0:
-            self.widget1 = WidgetButton(text="", size_hint=(0.6, 0.3), background_color=(0.39, 0.21, 0.21, 1), pos_hint={'center_x': 0.5, 'center_y': 0.5})
-            self.widget2 = Button(text="Schließen", size_hint=(0.3, 0.1), pos_hint={'center_x': 0.5, 'center_y': 0.45}, on_press=self.back)
-            self.widget3 = Label(text="Keine Schlüssel mehr! Morgen gibt es neue.", font_name="Roboto-Bold", font_size='20sp', pos_hint={'center_x': 0.5, 'center_y': 0.6})
+            self.widget1 = WidgetButton(
+                text="",
+                size_hint=(0.6, 0.55),
+                background_color=(0.39, 0.21, 0.21, 1), # Rötlich für Fehler
+                pos_hint={'center_x': 0.5, 'center_y': 0.5}
+            )
+                       
+            self.widget2 = Button(
+                text="Schließen",
+                size_hint=(0.3, 0.1),
+                pos_hint={'center_x': 0.5, 'center_y': 0.45},
+                on_press=self.back
+            )
+                                   
+            self.widget3 = Label(
+                text="Keine Schlüssel mehr!",
+                font_name="Roboto-Bold",
+                font_size='20sp',
+                pos_hint={'center_x': 0.5, 'center_y': 0.7}
+            )
+
+            self.widget4 = Label(
+                text="Morgen kommen neue.",
+                font_name="Roboto-Bold",
+                font_size='20sp',
+                pos_hint={'center_x': 0.5, 'center_y': 0.6}
+            )
+                       
             self.layout.add_widget(self.widget1)
             self.layout.add_widget(self.widget2)
             self.layout.add_widget(self.widget3)
-            return
+            self.layout.add_widget(self.widget4)
+            return # Bricht die Funktion hier ab! Der try-Block unten wird nicht erreicht.
         else:
             schluessel -= 1
             try:
@@ -14833,10 +14879,17 @@ class PythonDashboard2(Screen):
     def zu_ai_wechseln(self, instance):
         self.manager.current = 'ai_tutor_python_2'
 
-    def back(self, instance):
-        self.layout.remove_widget(self.widget1)
-        self.layout.remove_widget(self.widget2)
-        self.layout.remove_widget(self.widget3)
+    def back_3(self, instance):
+                self.layout.remove_widget(self.widget1)
+                self.layout.remove_widget(self.widget2)
+                self.layout.remove_widget(self.widget3)
+        
+    def back_4(self, instance):
+                self.layout.remove_widget(self.widget1)
+                self.layout.remove_widget(self.widget2)
+                self.layout.remove_widget(self.widget3)
+                self.layout.remove_widget(self.widget4)
+    
 
 # ERSTELLEN DES WEB DEVELOPER DASHBOARDS
 class WebDashboard(Screen):
@@ -15035,7 +15088,7 @@ class WebDashboard(Screen):
                 text="Zurück",
                 size_hint=(0.3, 0.1),
                 pos_hint={'center_x': 0.5, 'center_y': 0.45},
-                on_press=self.back
+                on_press=self.back_3
             )
                             
             self.widget3 = Label(
@@ -15066,13 +15119,39 @@ class WebDashboard(Screen):
             except: pass
         
         if schluessel <= 0:
-            self.widget1 = WidgetButton(text="", size_hint=(0.6, 0.3), background_color=(0.39, 0.21, 0.21, 1), pos_hint={'center_x': 0.5, 'center_y': 0.5})
-            self.widget2 = Button(text="Schließen", size_hint=(0.3, 0.1), pos_hint={'center_x': 0.5, 'center_y': 0.45}, on_press=self.back)
-            self.widget3 = Label(text="Keine Schlüssel mehr! Morgen gibt es neue.", font_name="Roboto-Bold", font_size='20sp', pos_hint={'center_x': 0.5, 'center_y': 0.6})
+            self.widget1 = WidgetButton(
+                text="",
+                size_hint=(0.6, 0.55),
+                background_color=(0.39, 0.21, 0.21, 1), # Rötlich für Fehler
+                pos_hint={'center_x': 0.5, 'center_y': 0.5}
+            )
+                       
+            self.widget2 = Button(
+                text="Schließen",
+                size_hint=(0.3, 0.1),
+                pos_hint={'center_x': 0.5, 'center_y': 0.45},
+                on_press=self.back_4
+            )
+                                   
+            self.widget3 = Label(
+                text="Keine Schlüssel mehr!",
+                font_name="Roboto-Bold",
+                font_size='20sp',
+                pos_hint={'center_x': 0.5, 'center_y': 0.7}
+            )
+
+            self.widget4 = Label(
+                text="Morgen kommen neue.",
+                font_name="Roboto-Bold",
+                font_size='20sp',
+                pos_hint={'center_x': 0.5, 'center_y': 0.6}
+            )
+                       
             self.layout.add_widget(self.widget1)
             self.layout.add_widget(self.widget2)
             self.layout.add_widget(self.widget3)
-            return
+            self.layout.add_widget(self.widget4)
+            return # Bricht die Funktion hier ab! Der try-Block unten wird nicht erreicht.
         else:
             schluessel -= 1
             try:
@@ -15194,11 +15273,17 @@ class WebDashboard(Screen):
     def trainingfunc(self, instance):
         self.manager.current = 'training_web'
 
-    def back(self, instance):
-        self.layout.remove_widget(self.widget1)
-        self.layout.remove_widget(self.widget2)
-        self.layout.remove_widget(self.widget3)
-
+    def back_3(self, instance):
+                self.layout.remove_widget(self.widget1)
+                self.layout.remove_widget(self.widget2)
+                self.layout.remove_widget(self.widget3)
+        
+    def back_4(self, instance):
+                self.layout.remove_widget(self.widget1)
+                self.layout.remove_widget(self.widget2)
+                self.layout.remove_widget(self.widget3)
+                self.layout.remove_widget(self.widget4)
+    
 # ERSTELLEN DES KURSEWECHSELN SCREENS:
 class Kurse_Screen(Screen):
     def __init__(self, **kwargs):

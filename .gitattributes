@@ -1,1 +1,6 @@
 *.tex linguist-detectable=false
+*.cls linguist-detectable=false
+*.sty linguist-detectable=false
+*.tex linguist-detectable=false
+*.pdf linguist-detectable=false
+*.png linguist-detectable=false

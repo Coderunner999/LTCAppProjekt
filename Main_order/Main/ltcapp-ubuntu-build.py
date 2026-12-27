@@ -121,7 +121,7 @@ class CustomScreenManager(ScreenManager):
 
         # Nur Screens in dieser Liste bekommen die Wisch-Animation
         if value in self.wisch_screens:
-            self.transition = SlideTransition()
+            self.transition = SlideTransition(duration=0.15)
         # Alle anderen Screens wechseln sofort ohne Animation
         else:
             self.transition = NoTransition()

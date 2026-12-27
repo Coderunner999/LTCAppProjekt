@@ -85,3 +85,53 @@ body {
   box-sizing: border-box;
   margin: 0;
 }
+
+.lesson-headline {
+  font-size: 32px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 100px;
+
+}
+
+.lesson-text {
+  font-size: 17px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 100px;
+
+}
+
+.good-button-lesson {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #7f8c8d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  
+  /* Saubere Zentrierung ohne position/transform */
+  display: block;
+  margin: 0 auto;
+  
+  /* Animation gilt jetzt für Rein- und Rausfahren */
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.good-button-lesson:hover {
+  background-color: #95a5a6;
+  transform: scale(1.05);
+}
+
+/* Optional: Kleines Feedback beim Klicken */
+.good-button-lesson:active {
+  transform: scale(0.98);
+}
+
+
+a {
+    color: #94a3b8 !important;
+}

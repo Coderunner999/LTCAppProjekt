@@ -9,7 +9,7 @@
 import os
 from kivy.app import App
 from kivy.uix.floatlayout import FloatLayout
-from kivy.uix.screenmanager import ScreenManager, Screen, NoTransition
+from kivy.uix.screenmanager import ScreenManager, Screen, NoTransition, SlideTransition
 from kivy.uix.label import Label
 from kivy.uix.button import Button
 from kivy.uix.textinput import TextInput
@@ -81,6 +81,52 @@ def update_stencil(instance, *args):
 
 # 4. Die originale Kivy-Button Klasse global überschreiben
 Button.__init__ = custom_init
+
+class CustomScreenManager(ScreenManager):
+    # Nur die wenigen Screens eintragen, die gewischt werden sollen
+    wisch_screens = {
+    "python_l1_s1", "python_l1_s2", "python_l1_s3", "python_l1_s4", "python_l1_s5", "python_l1_s6", "python_l1_s7",
+    "python_l2_s1", "python_l2_s2", "python_l2_s3", "python_l2_s4", "python_l2_s5", "python_l2_s6",
+    "python_l3_s1", "python_l3_s2", "python_l3_s3", "python_l3_s4", "python_l3_s5", "python_l3_s6",
+    "python_l4_s1", "python_l4_s2", "python_l4_s3", "python_l4_s4", "python_l4_s5", "python_l4_s6",
+    "python_l5_s1", "python_l5_s2", "python_l5_s3", "python_l5_s4", "python_l5_s5", "python_l5_s6",
+    "python_l6_s1", "python_l6_s2", "python_l6_s3", "python_l6_s4", "python_l6_s5", "python_l6_s6",
+    "python_l7_s1", "python_l7_s2", "python_l7_s3", "python_l7_s4", "python_l7_s5", "python_l7_s6",
+    "python_l8_s1", "python_l8_s2", "python_l8_s3", "python_l8_s4", "python_l8_s5", "python_l8_s6",
+    "python_l9_s1", "python_l9_s2", "python_l9_s3", "python_l9_s4", "python_l9_s5", "python_l9_s6",
+    "python_l10_s1", "python_l10_s2", "python_l10_s3", "python_l10_s4", "python_l10_s5", "python_l10_s6",
+    "python_l11_s1", "python_l11_s2", "python_l11_s3", "python_l11_s4", "python_l11_s5", "python_l11_s6",
+    "python_l12_s1", "python_l12_s2", "python_l12_s3", "python_l12_s4", "python_l12_s5", "python_l12_s6",
+    "python_l13_s1", "python_l13_s2", "python_l13_s3", "python_l13_s4", "python_l13_s5", "python_l13_s6",
+    "python_l14_s1", "python_l14_s2", "python_l14_s3", "python_l14_s4", "python_l14_s5", "python_l14_s6",
+    "python_l15_s1", "python_l15_s2", "python_l15_s3", "python_l15_s4", "python_l15_s5", "python_l15_s6",
+    "python_l16_s1", "python_l16_s2", "python_l16_s3", "python_l16_s4", "python_l16_s5", "python_l16_s6",
+    "python_l17_s1", "python_l17_s2", "python_l17_s3", "python_l17_s4", "python_l17_s5", "python_l17_s6",
+    "python_l18_s1", "python_l18_s2", "python_l18_s3", "python_l18_s4", "python_l18_s5", "python_l18_s6",
+    "web_l1_s1", "web_l1_s2", "web_l1_s3", "web_l1_s4", "web_l1_s5", "web_l1_s6", "web_l1_s7",
+    "web_l2_s1", "web_l2_s2", "web_l2_s3", "web_l2_s4", "web_l2_s5", "web_l2_s6",
+    "web_l3_s1", "web_l3_s2", "web_l3_s3", "web_l3_s4", "web_l3_s5", "web_l3_s6",
+    "web_l4_s1", "web_l4_s2", "web_l4_s3", "web_l4_s4", "web_l4_s5", "web_l4_s6",
+    "web_l5_s1", "web_l5_s2", "web_l5_s3", "web_l5_s4", "web_l5_s5", "web_l5_s6",
+    "web_l6_s1", "web_l6_s2", "web_l6_s3", "web_l6_s4", "web_l6_s5", "web_l6_s6",
+    "web_l7_s1", "web_l7_s2", "web_l7_s3", "web_l7_s4", "web_l7_s5", "web_l7_s6",
+    "web_l8_s1", "web_l8_s2", "web_l8_s3", "web_l8_s4", "web_l8_s5", "web_l8_s6",
+    "web_l9_s1", "web_l9_s2", "web_l9_s3", "web_l9_s4", "web_l9_s5", "web_l9_s6",
+    }
+
+
+    def on_current(self, instance, value):
+        if self.transition:
+            self.transition.stop()
+
+        # Nur Screens in dieser Liste bekommen die Wisch-Animation
+        if value in self.wisch_screens:
+            self.transition = SlideTransition()
+        # Alle anderen Screens wechseln sofort ohne Animation
+        else:
+            self.transition = NoTransition()
+
+        super().on_current(instance, value)
 
 # ==============================================================================================================================
 # BESONDDERE PULSE BUTTONS
@@ -15688,7 +15734,7 @@ class Info_Web1_Screen(Screen):
 
 class LTC(App):
     def build(self):
-        sm = ScreenManager()
+        sm = CustomScreenManager()
         sm.transition = NoTransition()
         sm.add_widget(einführung_to_ltc(name='einführung1'))
         sm.add_widget(einführung_warum_ltc(name='einführung2'))

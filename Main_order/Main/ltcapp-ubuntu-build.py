@@ -121,7 +121,7 @@ class CustomScreenManager(ScreenManager):
 
         # Nur Screens in dieser Liste bekommen die Wisch-Animation
         if value in self.wisch_screens:
-            self.transition = SlideTransition(duration=0.15)
+            self.transition = SlideTransition(duration=0.20)
         # Alle anderen Screens wechseln sofort ohne Animation
         else:
             self.transition = NoTransition()
@@ -931,7 +931,7 @@ class PythonLektion1_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.5, 0.12),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.48}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -1580,7 +1580,7 @@ class PythonLektion2_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.5, 0.12),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.48}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -2039,7 +2039,7 @@ class PythonLektion3_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.5, 0.12),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.48}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -2504,7 +2504,7 @@ class PythonLektion4_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.5, 0.12),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.48}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -2962,7 +2962,7 @@ class PythonLektion5_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.5, 0.12),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.48}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -3426,7 +3426,7 @@ class PythonLektion6_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -3884,7 +3884,7 @@ class PythonLektion7_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -4342,7 +4342,7 @@ class PythonLektion8_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -4800,7 +4800,7 @@ class PythonLektion9_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -5264,7 +5264,7 @@ class PythonLektion10_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -5722,7 +5722,7 @@ class PythonLektion11_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -6174,7 +6174,7 @@ class PythonLektion12_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -6626,7 +6626,7 @@ class PythonLektion13_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -7090,7 +7090,7 @@ class PythonLektion14_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.25),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -7548,7 +7548,7 @@ class PythonLektion15_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -8006,7 +8006,7 @@ class PythonLektion16_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -8459,7 +8459,7 @@ class PythonLektion17_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -8923,7 +8923,7 @@ class PythonLektion18_Screen2(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -8983,7 +8983,7 @@ class PythonLektion18_Screen3(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -9043,7 +9043,7 @@ class PythonLektion18_Screen4(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -9103,7 +9103,7 @@ class PythonLektion18_Screen5(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -9163,7 +9163,7 @@ class PythonLektion18_Screen6(Screen):
             style=get_style_by_name('monokai'),
             font_size=32,
             size_hint=(0.6, 0.3),               # Höhe angepasst für 2 Zeilen
-            pos_hint={'center_x': 0.5, 'center_y': 0.4}, # Perfekt zentriert im Bereich
+            pos_hint={'center_x': 0.5, 'center_y': 0.5}, # Perfekt zentriert im Bereich
             readonly=True,
             use_bubble=True,
             background_normal='',
@@ -14830,7 +14830,7 @@ class PythonDashboard2(Screen):
                 text="Schließen",
                 size_hint=(0.3, 0.1),
                 pos_hint={'center_x': 0.5, 'center_y': 0.45},
-                on_press=self.back
+                on_press=self.back_4
             )
                                    
             self.widget3 = Label(

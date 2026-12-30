@@ -38,7 +38,8 @@ import random
 # ==============================================================================================================================
 # HINTERGRUNDFARBE DER APP
 # ==============================================================================================================================
-Window.clearcolor = (0.1, 0.12, 0.15, 1)
+#Window.clearcolor = (0.1, 0.12, 0.15, 1) OLD
+Window.clearcolor = (0.1137, 0.1529, 0.1961, 1) # NEW
 # background_color = (0.72, 0.72, 0.72, 1)  # Farbe für Task-active
 MAX_SCHLUESSEL_PRO_TAG = 3
 
@@ -449,7 +450,7 @@ class CodeInput(CodeInput):
 class SpeechBubble(BoxLayout):
     def __init__(self, **kwargs):
         kwargs['size_hint'] = (None, None)
-        kwargs['width'] = 750
+        kwargs['width'] = 800
         kwargs['orientation'] = 'vertical'
         kwargs['spacing'] = 5
         kwargs['padding'] = [40, 40, 40, 40]
@@ -1046,7 +1047,7 @@ class PythonLektion1_Screen4(Screen):
         self.gewaehlte_worte = []  
                 
         # 3. MAẞE & GRÖẞEN
-        self.hoehe = 100
+        self.hoehe = 150
         self.abstand = 15
         self.padding_x = 40 
 
@@ -1229,7 +1230,7 @@ class PythonLektion1_Screen5(Screen):
         self.gewaehlte_worte = []  
                 
         # 3. MAẞE & GRÖẞEN
-        self.hoehe = 100
+        self.hoehe = 150
         self.abstand = 15
         self.padding_x = 40 
 
@@ -1412,7 +1413,7 @@ class PythonLektion1_Screen6(Screen):
         self.gewaehlte_worte = []  
                 
         # 3. MAẞE & GRÖẞEN
-        self.hoehe = 100
+        self.hoehe = 150
         self.abstand = 15
         self.padding_x = 40 
 
@@ -1595,7 +1596,7 @@ class PythonLektion1_Screen7(Screen):
         self.gewaehlte_worte = []  
                 
         # 3. MAẞE & GRÖẞEN
-        self.hoehe = 100
+        self.hoehe = 150
         self.abstand = 15
         self.padding_x = 40 
 
@@ -1615,7 +1616,7 @@ class PythonLektion1_Screen7(Screen):
             pos_hint={'center_x': 0.6, 'center_y': 0.7}
         ) #type: ignore
                 
-        label1 = Label(text="Grandios. Uns jetzt weise der Variable eine Einwohnerzahl zu.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label1 = Label(text="Und jetzt weise der Variable eine Einwohnerzahl zu.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
                 

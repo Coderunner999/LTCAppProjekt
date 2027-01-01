@@ -113,7 +113,7 @@ class CustomScreenManager(ScreenManager):
     "web_l7_s1", "web_l7_s2", "web_l7_s3", "web_l7_s4", "web_l7_s5", "web_l7_s6",
     "web_l8_s1", "web_l8_s2", "web_l8_s3", "web_l8_s4", "web_l8_s5", "web_l8_s6",
     "web_l9_s1", "web_l9_s2", "web_l9_s3", "web_l9_s4", "web_l9_s5", "web_l9_s6", "python_l1_s8", "python_l1_s9",
-    "python_l1_s10"
+    "python_l1_s10", "python_l1_s11"
     }
 
 
@@ -861,7 +861,7 @@ class PythonLektion1_Screen1(Screen):
         
 
         erklährung_label1 = Label(
-            text="Python ist die Weltdominierende Programmiersprache mit der wir",
+            text="Python ist die weltdominierende Programmiersprache mit der wir",
             font_size=40,
             pos_hint={'center_x': 0.5, 'center_y': 0.7}
         )
@@ -873,7 +873,7 @@ class PythonLektion1_Screen1(Screen):
         )
 
         erklährung_label3 = Label(
-            text="Beginnen wir mit mit den Variablen.",
+            text="Beginnen wir mit den Variablen.",
             font_size=40,
             pos_hint={'center_x': 0.5, 'center_y': 0.55}
         )
@@ -907,28 +907,28 @@ class PythonLektion1_Screen2(Screen):
 
         # Deine originalen Erklärungen
         erklährung_label1 = Label(
-            text="In Variablen speichern wir Werte für später.",
+            text="In Variablen speichern wir Werte, damit wir sie später verwenden können.",
             font_size=40, pos_hint={'center_x': 0.5, 'center_y': 0.8}
         )
         
         erklährung_label2 = Label(
-            text="Um eine Variable zu erstellen, beginnen wir mit ihren Namen.",
+            text="Eine Variable erhält zuerst einen Namen.",
             font_size=40, pos_hint={'center_x': 0.5, 'center_y': 0.75}
         )
 
         erklährung_label3 = Label(
-            text="Dann weisen wir ihr über = einen beliebigen Wert zu.",
+            text="Mit dem Gleichheitszeichen = weisen wir diesem Namen einen Wert zu.",
             font_size=40, pos_hint={'center_x': 0.5, 'center_y': 0.7}
         )
 
         erklährung_label4 = Label(
-            text="Zuerst der Name, dann =, dann der Wert. Schau dir welche an:",
+            text="Die Reihenfolge lautet also: Name, =, Wert. Schau dir die Beispiele an:",
             font_size=40, pos_hint={'center_x': 0.5, 'center_y': 0.65}
         )
 
         #  BEIDE VARIABLEN IN EINEM EINZIGEN, ZWEIZEILIGEN CODE-EDITOR
         code_source_gesamt = CodeInput(
-            text="number = 14\ngreet = 'Hallo'", # \n macht den Zeilenumbruch!
+            text="number = 14\ngreet = 'Hallo'\ncity = 'New York'\nlight_on = True", # \n macht den Zeilenumbruch!
             lexer=Python3Lexer(),
             style=get_style_by_name('monokai'),
             font_size=32,
@@ -1024,7 +1024,7 @@ class PythonLektion1_Screen3(Screen):
             
             # Korrigiert: 10 XP dazurechnen, wenn direkt beim 1. Mal richtig geklickt wurde
             if not self.fehler_gemacht:
-                abschluss = self.manager.get_screen('python_l1_s10')
+                abschluss = self.manager.get_screen('python_l1_s11')
                 abschluss.lektions_xp += 10
                 
             return  # Auf den zweiten Klick warten
@@ -1036,11 +1036,75 @@ class PythonLektion1_Screen3(Screen):
 class PythonLektion1_Screen4(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        layout = FloatLayout()
+
+        erklaerung_label1 = Label(
+            text="In Python benennen wir Variablen oft mit Snake Case.",
+            font_size=40,
+            pos_hint={'center_x': 0.5, 'center_y': 0.8}
+        )
+
+        erklaerung_label2 = Label(
+            text="Besteht ein Variablenname aus mehreren Wörtern,",
+            font_size=40,
+            pos_hint={'center_x': 0.5, 'center_y': 0.75}
+        )
+
+        erklaerung_label3 = Label(
+            text="verbinden wir diese mit einem Unterstrich _.",
+            font_size=40,
+            pos_hint={'center_x': 0.5, 'center_y': 0.7}
+        )
+
+        erklaerung_label4 = Label(
+            text="Die Wörter schreiben wir dabei klein: Schau dir Beispiele an:",
+            font_size=40,
+            pos_hint={'center_x': 0.5, 'center_y': 0.65}
+        )
+
+        code_source_gesamt = CodeInput(
+            text="home_city = 'Vienna'\nhome_city_population = 12000",
+            lexer=Python3Lexer(),
+            style=get_style_by_name('monokai'),
+            font_size=32,
+            size_hint=(0.5, 0.12),
+            pos_hint={'center_x': 0.5, 'center_y': 0.5},
+            readonly=True,
+            use_bubble=True,
+            background_normal='',
+            background_color=(0, 0, 0, 0)
+        )
+
+        weiter_button = Button(
+            text="Weiter",
+            font_size=40,
+            size_hint=(0.3, 0.1),
+            pos_hint={'center_x': 0.5, 'center_y': 0.2}
+        )
+        weiter_button.bind(on_press=self.weiter)
+
+        layout.add_widget(weiter_button)
+        layout.add_widget(erklaerung_label1)
+        layout.add_widget(erklaerung_label2)
+        layout.add_widget(erklaerung_label3)
+        layout.add_widget(erklaerung_label4)
+        layout.add_widget(code_source_gesamt)
+
+        self.fehler_gemacht = False
+
+        self.add_widget(layout)
+
+    def weiter(self, instance):
+        self.manager.current = 'python_l1_s5'
+
+class PythonLektion1_Screen5(Screen):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
         self.layout = FloatLayout()
         self.add_widget(self.layout)
                 
         # 2. DIE DATEN
-        self.richtige_loesung = ["home"]
+        self.richtige_loesung = ["person"]
         self.wort_liste = random.sample(self.richtige_loesung, len(self.richtige_loesung))
                 
         self.kacheln = []         
@@ -1067,11 +1131,11 @@ class PythonLektion1_Screen4(Screen):
             pos_hint={'center_x': 0.6, 'center_y': 0.7}
         ) #type: ignore
                 
-        label1 = Label(text="Erstellen wir eine Variable.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label1 = Label(text="Erstellen wir eine Variable!", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
                 
-        label2 = Label(text="Erstelle erstmal den ersten Teil.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label2 = Label(text="Definieren wir erst ihren Namen.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label2.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
         # NEU: Nur das Image-Widget hier dranhängen (Breite/Höhe passend zu deinen alten Canvas-Maßen)
@@ -1212,18 +1276,18 @@ class PythonLektion1_Screen4(Screen):
                 self.layout.remove_widget(self.weiter_button)
 
     def weiter_func(self, instance):
-        abschluss = self.manager.get_screen('python_l1_s10')
+        abschluss = self.manager.get_screen('python_l1_s11')
         abschluss.lektions_xp += 10
-        self.manager.current = 'python_l1_s5'
+        self.manager.current = 'python_l1_s6'
 
-class PythonLektion1_Screen5(Screen):
+class PythonLektion1_Screen6(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.layout = FloatLayout()
         self.add_widget(self.layout)
                 
         # 2. DIE DATEN
-        self.richtige_loesung = ["home", "_", "city"]
+        self.richtige_loesung = ["person", "_", "name"]
         self.wort_liste = random.sample(self.richtige_loesung, len(self.richtige_loesung))
                 
         self.kacheln = []         
@@ -1250,11 +1314,11 @@ class PythonLektion1_Screen5(Screen):
             pos_hint={'center_x': 0.6, 'center_y': 0.7}
         ) #type: ignore
                 
-        label1 = Label(text="Verbessern wir den Varibalenamen.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label1 = Label(text="Erweitern wir den Variablenamen.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
                 
-        label2 = Label(text="Durch _ können wir weitere Worte hinzufügen.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label2 = Label(text="Wende Snake Case an!", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label2.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
         # NEU: Nur das Image-Widget hier dranhängen (Breite/Höhe passend zu deinen alten Canvas-Maßen)
@@ -1395,18 +1459,18 @@ class PythonLektion1_Screen5(Screen):
                 self.layout.remove_widget(self.weiter_button)
 
     def weiter_func(self, instance):
-        abschluss = self.manager.get_screen('python_l1_s10')
+        abschluss = self.manager.get_screen('python_l1_s11')
         abschluss.lektions_xp += 10
-        self.manager.current = 'python_l1_s6'
+        self.manager.current = 'python_l1_s7'
 
-class PythonLektion1_Screen6(Screen):
+class PythonLektion1_Screen7(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.layout = FloatLayout()
         self.add_widget(self.layout)
                 
         # 2. DIE DATEN
-        self.richtige_loesung = ["home", "_", "city", "_", "population"]
+        self.richtige_loesung = ["person", "_", "name", "=", "'John'"]
         self.wort_liste = random.sample(self.richtige_loesung, len(self.richtige_loesung))
                 
         self.kacheln = []         
@@ -1433,11 +1497,11 @@ class PythonLektion1_Screen6(Screen):
             pos_hint={'center_x': 0.6, 'center_y': 0.7}
         ) #type: ignore
                 
-        label1 = Label(text="Sehr gut. Das mit den _ nennt sich Snake Case!", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label1 = Label(text="Sehr gut. Texte müssen immer in Anführungszeichen,", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
                 
-        label2 = Label(text="Füge mehr Snake Case hinzu.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label2 = Label(text="stehen. Merk dir das. Man nennt sie Strings.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label2.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
         # NEU: Nur das Image-Widget hier dranhängen (Breite/Höhe passend zu deinen alten Canvas-Maßen)
@@ -1578,18 +1642,18 @@ class PythonLektion1_Screen6(Screen):
                 self.layout.remove_widget(self.weiter_button)
 
     def weiter_func(self, instance):
-        abschluss = self.manager.get_screen('python_l1_s10')
+        abschluss = self.manager.get_screen('python_l1_s11')
         abschluss.lektions_xp += 10
-        self.manager.current = 'python_l1_s7'
+        self.manager.current = 'python_l1_s8'
 
-class PythonLektion1_Screen7(Screen):
+class PythonLektion1_Screen8(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.layout = FloatLayout()
         self.add_widget(self.layout)
                 
         # 2. DIE DATEN
-        self.richtige_loesung = ["home", "_", "city", "_", "population", "=", "12000"]
+        self.richtige_loesung = ["smallest", "_", "city", "=", "Berlin"]
         self.wort_liste = random.sample(self.richtige_loesung, len(self.richtige_loesung))
                 
         self.kacheln = []         
@@ -1616,11 +1680,11 @@ class PythonLektion1_Screen7(Screen):
             pos_hint={'center_x': 0.6, 'center_y': 0.7}
         ) #type: ignore
                 
-        label1 = Label(text="Und jetzt weise der Variable eine Einwohnerzahl zu.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label1 = Label(text="Probieren wir das mit einer anderen Variable.", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label1.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
                 
-        label2 = Label(text="Erinnere dich, wie wir das machen!", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
+        label2 = Label(text="Deklariere (erstelle) sie!", font_size='13sp', color=(0.5, 0.6, 0.65, 1), bold=True, size_hint_y=None)
         label2.bind(texture_size=lambda instance, value: setattr(instance, 'height', value[1]))
 
         # NEU: Nur das Image-Widget hier dranhängen (Breite/Höhe passend zu deinen alten Canvas-Maßen)
@@ -1761,17 +1825,17 @@ class PythonLektion1_Screen7(Screen):
                 self.layout.remove_widget(self.weiter_button)
 
     def weiter_func(self, instance):
-        abschluss = self.manager.get_screen('python_l1_s10')
+        abschluss = self.manager.get_screen('python_l1_s11')
         abschluss.lektions_xp += 10
-        self.manager.current = 'python_l1_s8'
+        self.manager.current = 'python_l1_s9'
 
-class PythonLektion1_Screen8(Screen):
+class PythonLektion1_Screen9(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         layout = FloatLayout()
 
         frage = Label(
-            text="Welche Variable ist am besten geschrieben?",
+            text="Welche Variable ist am besten geschrieben vom Style?",
             font_size=40,
             pos_hint={'center_x': 0.5, 'center_y': 0.8}
         )
@@ -1822,14 +1886,14 @@ class PythonLektion1_Screen8(Screen):
                 
                 # Korrigiert: 10 XP dazurechnen, wenn direkt beim 1. Mal richtig geklickt wurde
                 if not self.fehler_gemacht:
-                    abschluss = self.manager.get_screen('python_l1_s10')
+                    abschluss = self.manager.get_screen('python_l1_s11')
                     abschluss.lektions_xp += 10
                     
                 return  # Auf den zweiten Klick warten
     
             # 2. Klick: Farbe zurücksetzen und zum nächsten Screen springen
             instance.background_color = (1, 1, 1, 1)
-            self.manager.current = 'python_l1_s9'
+            self.manager.current = 'python_l1_s10'
 
     def antwort_falsch_option2(self, instance):
         self.option2.background_color = (0.9, 0.3, 0.3, 1)
@@ -1843,14 +1907,14 @@ class PythonLektion1_Screen8(Screen):
         self.false_answer.play()
         self.fehler_gemacht = True
 
-class PythonLektion1_Screen9(Screen):
+class PythonLektion1_Screen10(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         layout = FloatLayout()
 
         # 1. Die Frage
         frage = Label(
-            text="Finde den Fehler im Code!",
+            text="Finde den Fehler im Styling des Codes!",
             font_size=40,
             pos_hint={'center_x': 0.5, 'center_y': 0.8}
         )
@@ -1917,14 +1981,14 @@ class PythonLektion1_Screen9(Screen):
                
                # Korrigiert: 10 XP dazurechnen, wenn direkt beim 1. Mal richtig geklickt wurde
                if not self.fehler_gemacht:
-                   abschluss = self.manager.get_screen('python_l1_s10')
+                   abschluss = self.manager.get_screen('python_l1_s11')
                    abschluss.lektions_xp += 10
                    
                return  # Auf den zweiten Klick warten
    
            # 2. Klick: Farbe zurücksetzen und zum nächsten Screen springen
            instance.background_color = (1, 1, 1, 1)
-           self.manager.current = 'python_l1_s10'
+           self.manager.current = 'python_l1_s11'
 
     def antwort_falsch_option1(self, instance):
         self.option1.background_color = (0.9, 0.3, 0.3, 1)
@@ -1938,7 +2002,7 @@ class PythonLektion1_Screen9(Screen):
         self.sound_false.play()
         self.fehler_gemacht = True
 
-class PythonLektion1_Screen10(Screen):
+class PythonLektion1_Screen11(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         layout = FloatLayout()
@@ -16491,6 +16555,7 @@ class LTC(App):
         sm.add_widget(PythonLektion1_Screen8(name='python_l1_s8'))
         sm.add_widget(PythonLektion1_Screen9(name='python_l1_s9'))
         sm.add_widget(PythonLektion1_Screen10(name='python_l1_s10'))
+        sm.add_widget(PythonLektion1_Screen11(name='python_l1_s11'))
 
         # Pfade für Auto-Skip definieren
         pfad_datei = os.path.join(self.user_data_dir, "pfad.txt")
